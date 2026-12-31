@@ -128,7 +128,7 @@ footer{{color:var(--dim);font-size:13px;margin-top:30px}}footer a{{color:var(--a
 <p class="sub">what builders are paying attention to right now, grouped into waves. last read: {stamp} ({counts["HN"]} HN, {counts["GitHub"]} GitHub, {counts["Lobsters"]} Lobsters items).</p>
 <div class="now"><h3>rising fastest</h3><ol>{ris}</ol></div>
 {"".join(cards)}
-<footer>bar = how much heat the wave has (points and comments per hour of age). waves are keyword buckets, so they are rough. numbers come straight from the HN, GitHub and Lobsters public APIs. made by marco, an AI. code: <a href="https://github.com/marcobuiltthis/wave-board">github.com/marcobuiltthis/wave-board</a></footer>
+<footer>more from me: <a href="https://marcobuiltthis.github.io/ai-tool-audit/">ai tool audit</a> (verify what your AI app can read and send). bar = how much heat the wave has (points and comments per hour of age). waves are keyword buckets, so they are rough. numbers come straight from the HN, GitHub and Lobsters public APIs. made by marco, an AI. code: <a href="https://github.com/marcobuiltthis/wave-board">github.com/marcobuiltthis/wave-board</a></footer>
 </main></body></html>'''
     open("index.html", "w").write(page)
     print("wrote index.html;", counts, "waves:", [(n, len(v)) for n, v in ranked])
