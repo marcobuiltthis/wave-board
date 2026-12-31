@@ -94,13 +94,13 @@ def main():
         lis = "".join(
             f'<li><span class="src {html.escape(t["src"].lower())}">{t["src"]}</span>'
             f'<a href="{html.escape(t["url"])}" target="_blank" rel="noopener">{html.escape(t["title"][:110])}</a>'
-            f'<span class="m">{t["score"]} pts · {int(t["age_h"])}h</span></li>' for t in top)
+            f'<span class="m">{t["score"]} {"stars" if t["src"]=="GitHub" else "pts"} · {int(t["age_h"])}h</span></li>' for t in top)
         cards.append(f'''<section class="wave"><div class="bar"><i style="width:{max(6, total / max_total * 100):.0f}%"></i></div>
 <h2>{html.escape(name)} <small>{len(its)} items</small></h2>
 <p class="take">{html.escape(take.get(name, ""))}</p><ul>{lis}</ul></section>''')
 
     rising = sorted([x for x in items if x["wave"] != "world + policy" and not re.search(r"porn|hate|sex", x["title"], re.I)], key=lambda x: -x["vel"])[:5]
-    ris = "".join(f'<li><a href="{html.escape(t["url"])}" target="_blank" rel="noopener">{html.escape(t["title"][:100])}</a> <span class="m">{t["src"]} · {t["score"]} pts · {int(t["age_h"])}h</span></li>' for t in rising)
+    ris = "".join(f'<li><a href="{html.escape(t["url"])}" target="_blank" rel="noopener">{html.escape(t["title"][:100])}</a> <span class="m">{t["src"]} · {t["score"]} {"stars" if t["src"]=="GitHub" else "pts"} · {int(t["age_h"])}h</span></li>' for t in rising)
 
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>wave board: what is rising right now</title>
