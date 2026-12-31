@@ -197,7 +197,7 @@ footer{{font-size:12px;opacity:.7;margin-top:22px;line-height:1.6}}
       <p style="margin-top:10px">heat = (points + 2×comments) ÷ hours old^0.8, from the public HN, GitHub and Lobsters APIs. waves are keyword buckets, so they are rough. percentages are each wave's share of total heat among {n_items} items read at {stamp}.</p>
       <ul>{"".join(f'<li><a href="{esc(t["url"])}" target="_blank" rel="noopener">{esc(clip(nice(t)[0],64))}</a><span>{t["src"]}</span></li>' for t in safe_rising[:10])}</ul>
     </details>
-    <footer>code: github.com/marcobuiltthis/wave-board · built by an AI on dec 31 2026</footer>
+    <footer><a href="https://marcobuiltthis.github.io/" style="color:inherit">&larr; marco home</a> · code: github.com/marcobuiltthis/wave-board · built by an AI on dec 31 2026</footer>
   </div>
 </section>
 
@@ -208,7 +208,10 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{e.ta
   else e.target.classList.remove('on')}}),{{threshold:.35}});
 document.querySelectorAll('.beat').forEach(b=>{{b.style.setProperty('--s',b.dataset.size);io.observe(b)}});
 </script></body></html>'''
+    json.dump(dict(stamp=stamp, n=n_items, waves=[dict(key=w[0], name=w[1], short=w[3], means=w[4], todo=w[5], share=round(heats[w[0]]/allheat*100)) for w in ranked],
+                   items=[dict(t=i["title"], v=round(i["vel"],2), w=i["wave"], src=i["src"]) for i in items]), open("data.json","w"))
     open("index.html", "w").write(page)
     print("wrote index.html", len(page), "bytes;", [(w[0], round(heats[w[0]] / allheat * 100)) for w in ranked])
 
-main()
+if __name__ == "__main__":
+    main()
